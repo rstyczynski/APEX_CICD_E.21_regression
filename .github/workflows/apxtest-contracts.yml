@@ -1,0 +1,43 @@
+name: Current apxTest JavaScript contracts
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Reviewed immutable product source commit
+        required: true
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['24', '26']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: rstyczynski/APEX_CICD_E.21
+          ref: ${{ inputs.candidate }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Record actual source and runtime
+        env:
+          SOURCE: ${{ inputs.candidate }}
+        run: |
+          [[ "$SOURCE" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          mkdir result
+          git rev-parse HEAD > result/source.txt
+          node --version > result/node.txt
+      - run: npm ci --ignore-scripts
+      - name: Run actual JavaScript regression tests
+        run: npm test 2>&1 | tee result/contracts.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: apxtest-contracts-node${{ matrix.node }}-${{ github.run_id }}
+          path: result/
