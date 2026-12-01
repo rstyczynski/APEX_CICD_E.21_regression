@@ -8,12 +8,13 @@ const records=[];
 async function shot(name,caption){const file=name+'.png';await page.screenshot({path:path.join(out,file),fullPage:false});records.push({file,caption,url:page.url(),title:await page.title(),timestamp:new Date().toISOString(),viewport:{width:1600,height:1000},visibleText:(await page.locator('body').innerText()).slice(0,20000)});}
 try{
  for(const number of [5,7,6]){
-  await page.goto('https://github.com/rstyczynski/APEX_CICD_E.21/pull/'+number,{waitUntil:'networkidle',timeout:60000});
+  await page.goto('https://github.com/rstyczynski/APEX_CICD_E.21/pull/'+number,{waitUntil:'domcontentloaded',timeout:60000});
+  await page.locator('h1').first().waitFor({state:'visible',timeout:30000});
   await shot('public-pr'+number+'-starting','Actual public PR '+number+' starting view');
   const checks=page.getByText(/All checks have failed|Some checks were not successful|All checks have passed|Merging is blocked/).first();
   if(await checks.count()){await checks.scrollIntoViewIfNeeded();await shot('public-pr'+number+'-checks','Actual visible PR '+number+' check summary');}
  }
- if(process.env.E21_RUN_ID){await page.goto('https://github.com/rstyczynski/APEX_CICD_E.21/actions/runs/'+process.env.E21_RUN_ID,{waitUntil:'networkidle',timeout:60000});await shot('public-workflow-status','Actual native workflow status at capture time');}
+ if(process.env.E21_RUN_ID){await page.goto('https://github.com/rstyczynski/APEX_CICD_E.21/actions/runs/'+process.env.E21_RUN_ID,{waitUntil:'domcontentloaded',timeout:60000});await page.locator('h1').first().waitFor({state:'visible',timeout:30000});await shot('public-workflow-status','Actual native workflow status at capture time');}
  // This is the unchanged offline gallery source and its local image assets.
  const file=pathToFileURL(path.resolve('progress/E.21/screenshots/index.html')).href;
  await page.goto(file,{waitUntil:'load'});await page.locator('img').last().waitFor();
