@@ -14,7 +14,7 @@ try{
   const checks=page.getByText(/All checks have failed|Some checks were not successful|All checks have passed|Merging is blocked/).first();
   if(await checks.count()){await checks.scrollIntoViewIfNeeded();await shot('public-pr'+number+'-checks','Actual visible PR '+number+' check summary');}
  }
- if(process.env.E21_RUN_ID){await page.goto('https://github.com/rstyczynski/APEX_CICD_E.21/actions/runs/'+process.env.E21_RUN_ID,{waitUntil:'domcontentloaded',timeout:60000});await page.locator('h1').first().waitFor({state:'visible',timeout:30000});await shot('public-workflow-status','Actual native workflow status at capture time');}
+ if(process.env.E21_RUN_ID){await page.goto('https://github.com/rstyczynski/APEX_CICD_E.21/actions/runs/'+process.env.E21_RUN_ID,{waitUntil:'domcontentloaded',timeout:60000});await page.locator('h1').first().waitFor({state:'visible',timeout:30000});await page.getByText('Native utPLSQL candidate',{exact:true}).first().waitFor({state:'visible',timeout:60000});await page.getByText('Testing',{exact:true}).first().waitFor({state:'visible',timeout:60000});await shot('public-workflow-status','Actual native workflow status at capture time');}
  // This is the unchanged offline gallery source and its local image assets.
  const file=pathToFileURL(path.resolve('progress/E.21/screenshots/index.html')).href;
  await page.goto(file,{waitUntil:'load'});await page.locator('img').last().waitFor();
