@@ -1,0 +1,33 @@
+name: E21 application and offline gallery evidence
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: E21 workflow run to inspect publicly
+        default: '46693674913'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Install pinned isolated browser test
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Capture actual public UI and test offline gallery navigation
+        env:
+          E21_RUN_ID: ${{ inputs.source_run }}
+        run: node capture-ui.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e21-ui-${{ github.run_id }}
+          path: ui-results/
