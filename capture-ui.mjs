@@ -7,7 +7,7 @@ const browser=await chromium.launch({headless:true}),page=await browser.newPage(
 const records=[];
 async function shot(name,caption){const file=name+'.png';await page.screenshot({path:path.join(out,file),fullPage:false});records.push({file,caption,url:page.url(),title:await page.title(),timestamp:new Date().toISOString(),viewport:{width:1600,height:1000},visibleText:(await page.locator('body').innerText()).slice(0,20000)});}
 try{
- for(const number of [9]){
+ for(const number of [9,10]){
   await page.goto('https://github.com/rstyczynski/APEX_CICD_E.21/pull/'+number,{waitUntil:'domcontentloaded',timeout:60000});
   await page.locator('h1').first().waitFor({state:'visible',timeout:30000});
   await shot('public-pr'+number+'-starting','Actual public PR '+number+' starting view');
