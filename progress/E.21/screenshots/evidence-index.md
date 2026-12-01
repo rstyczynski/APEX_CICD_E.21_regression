@@ -75,3 +75,17 @@ Direct application-window capture subsequently worked for Microsoft PowerPoint. 
 ### Native closing slide in PowerPoint
 
 [Full-resolution capture](15-powerpoint-native-closing.png). The final Q&A slide is selected in the actual 40-slide revision-5 deck. Observed: Closing text and inherited slide number 40 are readable. The deck is closed without saving native-app changes. Authority: Product Owner handover/screenshot instructions and local P9. [Execution record](../tests/deck-validation/native-powerpoint.json).
+
+## Final fifteen-capture gallery verification
+
+Actual hosted browser run46711711516 passes at companion source b445fc9. The offline HTML is byte-identical to this checkout and all fifteen captures decode. Real Next/Previous/Full resolution interactions pass. [Overview](validation-handover/gallery-overview.png), [Next](validation-handover/gallery-next.png), [Full-resolution opening](validation-handover/gallery-full-resolution.png), [observations](validation-handover/observations.json) and [identity receipt](../tests/gallery-verification.json) preserve the final repeat. Authored local links/anchors are checked independently; validation captures are supporting evidence rather than recursively added gallery entries.
+
+## Resumed correction captures
+
+Captures 16–17 record actual public PR5 and native qualification starting states in hosted Chromium run46725191413, with browser viewport 1600×1000 and timestamps in [the observation record](../tests/ui-corrections-start/observations.json). Their criteria are PBI-089 AC-2/10/16/17/19. They do not prove later functional success or authenticated merge controls. The current native CUA attempt returned “The browser access host is unavailable”; no local application capture is claimed. The hosted regression also decoded all existing gallery images and tested Next, Previous and full-resolution links. A repeat will verify the expanded gallery before handover.
+
+Captures18–19 show the actual public PR6 open state and corrected bound validation in progress from [run46733163111](../tests/ui-corrected-release-start/observations.json). The original seventeen-image gallery decoded, and Next/Previous/full-resolution navigation passed in that same browser test. The final expanded gallery is rechecked separately.
+
+Capture20 records all three successful jobs in actual corrected native release46732821126. [Full viewport](20-corrected-native-release-success.png), [presentation crop](20-corrected-native-release-success-detail.png) and [timestamped browser observations](../tests/ui-corrected-release-success/observations.json) retain the context. This functional run is distinct from the later actual-head protection check.
+
+Captures21–22 show actual corrected draft slides37/36 in native Microsoft PowerPoint Slide Show, with only black letterbox bands cropped. [Native receipt](../tests/deck-corrections-native.json) binds the unchanged draft hash and43-slide count. The embedded screenshot renders and both slides are legible. The draft remains a draft pending complete regression/closure; no later final-state observation is invented.
