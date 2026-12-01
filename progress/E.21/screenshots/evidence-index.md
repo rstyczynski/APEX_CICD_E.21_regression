@@ -39,3 +39,7 @@ Each full-resolution capture was inspected directly. Slides use deterministic cr
 ## Capture limitations
 
 Some intermediate native test actions and recovery clicks lack application-window screenshots because the native host could no longer resolve the target window. Their actual native reports, GitHub run metadata and ordinary merge refusals remain functional evidence. Later merged-PR captures record later public states only. The starting release UI also contains a service notice about a future public pull_request_target policy change; it is not a failed test or evidence of future execution permission. Current execution receipts establish current behavior, and future platform execution policy must be checked before later replay.
+
+## 09: Release native qualification and Testing succeed
+
+[Actual full viewport](09-release-native-and-testing-success.png) from browser run46704227520 shows all three jobs green for release run46700946640 after completion. Applicable AC-14/16/17/20. [Observation metadata](../tests/ui-release-success/observations.json), [native evidence](../tests/authenticated-release/evidence.json) and [retained rows](../tests/native-release/retained-after-final-tests.txt) distinguish visible workflow status from functional proof. The actual workflow duration16m33s includes setup and multiple jobs and is not an isolated benchmark. [Slide crop](09-release-slide-crop.png) enlarges status and all three job names without altering content.

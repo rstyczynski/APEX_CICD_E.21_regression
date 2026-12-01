@@ -70,5 +70,14 @@
     "outcome": "Actual release run46700946640 is in progress. Native candidate execution has started; native release qualification and Testing have not passed at this capture.",
     "requirements": "PBI-089 AC-16, AC-17, AC-20",
     "evidence": "../tests/ui-release-start/observations.json"
+  },
+  {
+    "file": "09-release-native-and-testing-success.png",
+    "title": "Release native qualification and Testing succeed",
+    "scenario": "Release outcome, 17:32 UTC",
+    "caption": "Actual 1600 \u00d7 1000 public Chromium viewport from hosted browser run46704227520, opened after release validation completed.",
+    "outcome": "Run46700946640 shows native candidate, native release qualification and Testing successful. The visible overall duration is16m33s; this is one complete hosted workflow, not an isolated performance benchmark.",
+    "requirements": "PBI-089 AC-14, AC-16, AC-17 and AC-20",
+    "evidence": "../tests/release-run.json"
   }
 ]
